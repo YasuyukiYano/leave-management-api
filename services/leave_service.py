@@ -20,3 +20,10 @@ def create_leave_request(
     session.refresh(leave_request)
 
     return leave_request
+
+
+def get_leave_request(
+    session: Session,
+    request_id: int,
+) -> LeaveRequest | None:
+    return session.get(LeaveRequest, request_id)
